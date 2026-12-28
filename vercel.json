@@ -2,6 +2,8 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/home", "destination": "/", "permanent": true }
+    { "source": "/home", "destination": "/", "permanent": true },
+    { "source": "/clients", "destination": "/#clients", "permanent": true },
+    { "source": "/contact", "destination": "/#contact", "permanent": true }
   ]
 }
