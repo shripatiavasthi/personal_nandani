@@ -294,8 +294,7 @@ function HeroSection({ onScheduleCall, about = false }) {
         </div>
       ) : (
         <div className="hero-copy">
-          <h1>B2B Growth Marketing Agency in Faridabad, Delhi NCR</h1>
-          <p className="hero-tagline">Your next stage of growth starts here.</p>
+          <h1>Your next stage of growth starts here</h1>
           <button className="pill" onClick={onScheduleCall}>Schedule a call</button>
         </div>
       )}
