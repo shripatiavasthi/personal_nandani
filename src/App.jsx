@@ -12,11 +12,12 @@ import shripatiPortrait from './assets/shripati-avasthi.webp'
 import transformativeWork from './assets/transformative-work.webp'
 import { posts } from './posts.js'
 import { homeFaqs, serviceFaqs } from './faqs.js'
+import { landings } from './landings.js'
 
 const socialLinks = [
   { label: 'Instagram', text: 'ig', href: 'https://www.instagram.com/revenuegrowth009/' },
   { label: 'Facebook', text: 'fb', href: 'https://www.facebook.com/profile.php?id=61592491995696' },
-  { label: 'LinkedIn', text: 'in', href: 'https://www.linkedin.com/company/revenue-growth-009/?viewAsMember=true' },
+  { label: 'LinkedIn', text: 'in', href: 'https://www.linkedin.com/company/revenue-growth-009/' },
 ]
 
 const services = [
@@ -37,6 +38,7 @@ const services = [
     number: '02',
     slug: 'search-ai-visibility',
     name: 'Search & AI Visibility',
+    heading: 'AI SEO Services for Google and AI Search',
     summary: 'Increase your visibility across Google, search engines, and AI-powered discovery platforms.',
     headline: 'Get Found Where Your Customers Are Searching',
     description: [
@@ -102,6 +104,7 @@ const services = [
     number: '07',
     slug: 'influencer-marketing',
     name: 'Influencer Marketing',
+    heading: 'Influencer Marketing Agency in Delhi NCR',
     summary: 'Reach the right audience through trusted creators who drive real engagement and sales.',
     headline: 'Let Trusted Voices Grow Your Brand',
     description: [
@@ -134,7 +137,7 @@ function FaqList({ faqs }) {
       {faqs.map(([question, answer]) => (
         <details key={question}>
           <summary>{question}</summary>
-          <p>{answer}</p>
+          <p><RichText text={answer} /></p>
         </details>
       ))}
     </div>
@@ -234,6 +237,20 @@ const testimonials = [
   },
 ]
 
+function Testimonials() {
+  return (
+    <div className="quote-grid">
+      {testimonials.map(({ name, designation, quote }) => (
+        <blockquote key={name}>
+          <span>“</span>
+          <p>{quote}</p>
+          <footer><strong>{name}</strong><small>{designation}</small></footer>
+        </blockquote>
+      ))}
+    </div>
+  )
+}
+
 function Logo() {
   return <a className="logo" href="/" aria-label="Revenue Growth home"><img src={revenueGrowthLogo} alt="Revenue Growth" /></a>
 }
@@ -257,7 +274,7 @@ function SiteFooter() {
   return (
     <footer className="footer" id="contact">
       <div className="wrap footer-grid"><div><h2>Let’s Talk</h2><a href="mailto:nandni@revenuegrowth.in">nandni@revenuegrowth.in</a><a href="tel:+919999005697">+91 99990 05697</a><div className="socials">{socialLinks.map(({ label, text, href }) => <a key={label} href={href} aria-label={label} target="_blank" rel="noopener noreferrer">{text}</a>)}</div></div>
-        <div className="footer-links"><a href="/#work">Work</a><a href="/about">About</a><a href="/#clients">Clients</a><a href="/blog">Blog</a><a href="/services">Services</a><a href="mailto:nandni@revenuegrowth.in">Contact</a><a href="/services">Industries</a></div>
+        <div className="footer-links"><a href="/#work">Work</a><a href="/about">About</a><a href="/#clients">Clients</a><a href="/blog">Blog</a><a href="/services">Services</a><a href="mailto:nandni@revenuegrowth.in">Contact</a><a href="/services">Industries</a>{landings.map(({ slug, name }) => <a key={slug} href={`/${slug}`}>{name}</a>)}</div>
       </div><div className="wrap copyright">© 2026 Revenue Growth <span>Built for what’s next.</span></div>
     </footer>
   )
@@ -277,7 +294,8 @@ function HeroSection({ onScheduleCall, about = false }) {
         </div>
       ) : (
         <div className="hero-copy">
-          <h1>Your Next Stage of<br />Growth Starts Here.</h1>
+          <h1>B2B Growth Marketing Agency in Faridabad, Delhi NCR</h1>
+          <p className="hero-tagline">Your next stage of growth starts here.</p>
           <button className="pill" onClick={onScheduleCall}>Schedule a call</button>
         </div>
       )}
@@ -372,15 +390,7 @@ function App() {
 
       <section className="testimonials wrap" id="clients">
         <h2 className="section-title">Our Clients Say</h2>
-        <div className="quote-grid">
-          {testimonials.map(({ name, designation, quote }) => (
-            <blockquote key={name}>
-              <span>“</span>
-              <p>{quote}</p>
-              <footer><strong>{name}</strong><small>{designation}</small></footer>
-            </blockquote>
-          ))}
-        </div>
+        <Testimonials />
       </section>
 
       <section className="wrap home-faq"><FaqList faqs={homeFaqs} /></section>
@@ -510,7 +520,7 @@ function ServiceDetailPage({ service }) {
         <div className="service-detail-hero-shape" aria-hidden="true" />
         <div className="wrap service-detail-heading">
           <div className="service-detail-kicker"><span>Service</span><strong>{service.number}</strong></div>
-          <h1>{service.name}</h1>
+          <h1 className={service.heading ? 'long-heading' : undefined}>{service.heading ?? service.name}</h1>
           <p>{service.headline}</p>
         </div>
         <img className="growth-arrow" src={growthArrow} alt="" aria-hidden="true" />
@@ -546,6 +556,53 @@ function ServiceDetailPage({ service }) {
               </a>
             ))}
           </nav>
+        </div>
+      </section>
+
+      <MakeItHappen onScheduleCall={openLeadForm} />
+      <SiteFooter />
+    </main>
+  )
+}
+
+function LandingPage({ landing }) {
+
+  return (
+    <main id="top" className="service-detail-page">
+      <SiteHeader onStartProject={openLeadForm} />
+
+      <section className="service-detail-hero">
+        <div className="service-detail-hero-shape" aria-hidden="true" />
+        <div className="wrap service-detail-heading">
+          <h1 className="long-heading">{landing.name}</h1>
+          <p>{landing.headline}</p>
+          <button className="pill" onClick={openLeadForm}>Schedule a call</button>
+        </div>
+        <img className="growth-arrow" src={growthArrow} alt="" aria-hidden="true" />
+      </section>
+
+      <section className="service-detail-content">
+        <div className="wrap">
+          <div className="service-description-grid">
+            <span className="eyebrow">Who we are</span>
+            <div>{landing.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
+          </div>
+
+          {[[landing.offerTitle, landing.offers], [landing.stepsTitle, landing.steps]].map(([title, items]) => (
+            <div className="service-offerings" key={title}>
+              <div className="service-offerings-heading"><h2>{title}</h2></div>
+              <ol className="landing-list">
+                {items.map(([heading, text, href]) => <li key={heading}><h3>{href ? <a href={href}>{heading}</a> : heading}</h3><p>{text}</p></li>)}
+              </ol>
+            </div>
+          ))}
+
+          <div className="testimonials landing-testimonials">
+            <h2 className="section-title">Our Clients Say</h2>
+            <Testimonials />
+          </div>
+
+          <div className="landing-faq"><FaqList faqs={landing.faqs} /></div>
         </div>
       </section>
 
@@ -687,9 +744,9 @@ const FOUNDER = { name: 'Nandni Verma', sameAs: [] }
 
 const seoByPath = {
   '/': {
-    title: 'B2B Digital Strategy & Growth Marketing Agency | Revenue Growth',
-    description: 'Revenue Growth is a B2B digital marketing agency driving predictable results through AI automation, SEO, and performance marketing. Start your growth journey.',
-    ogTitle: 'B2B Digital Strategy & Growth Marketing Agency | Revenue Growth',
+    title: 'B2B Growth Marketing Agency in Faridabad | Revenue Growth',
+    description: 'Revenue Growth is a B2B marketing agency in Faridabad, Delhi NCR. SEO, AI visibility, automation and CRO focused on qualified leads. Schedule a call.',
+    ogTitle: 'B2B Growth Marketing Agency in Faridabad | Revenue Growth',
     ogDescription: 'We build scalable marketing systems that generate qualified leads and drive sustainable revenue for startups and enterprises.',
     image: '/social-preview.jpg',
   },
@@ -715,10 +772,10 @@ const seoByPath = {
     image: aboutBanner,
   },
   '/services/search-ai-visibility': {
-    title: 'Search & AI Visibility Services (SEO) | Revenue Growth',
-    description: "Increase your brand's visibility across Google and AI-powered discovery platforms. Future-proof your B2B search presence with Revenue Growth.",
-    ogTitle: 'Search & AI Visibility Services',
-    ogDescription: 'Dominate Google and emerging AI-powered search platforms.',
+    title: 'AI SEO Services: Google, ChatGPT & Gemini | Revenue Growth',
+    description: 'AI SEO services that combine technical SEO, content and GEO, so buyers find your brand on Google, ChatGPT, Gemini and Perplexity.',
+    ogTitle: 'AI SEO Services for Google and AI Search',
+    ogDescription: 'Technical SEO, content and GEO, so buyers find your brand on Google and in AI answers.',
     image: aboutBanner,
   },
   '/services/conversion-optimization': {
@@ -750,25 +807,11 @@ const seoByPath = {
     image: aboutBanner,
   },
   '/services/influencer-marketing': {
-    title: 'Influencer Marketing Agency | Creator Campaigns | Revenue Growth',
+    title: 'Influencer Marketing Agency in Delhi NCR | Revenue Growth',
     description: 'Grow your brand with influencer marketing that delivers results. Creator discovery, Instagram, YouTube & LinkedIn campaigns, and ROI tracking by Revenue Growth.',
-    ogTitle: 'Influencer Marketing Services',
+    ogTitle: 'Influencer Marketing Agency in Delhi NCR',
     ogDescription: 'Reach the right audience through trusted creators who drive real engagement and sales.',
     image: aboutBanner,
-  },
-  '/clients': {
-    title: 'Our Clients & Case Studies | Revenue Growth Agency',
-    description: 'See how Revenue Growth delivers measurable outcomes. Read our case studies and testimonials from B2B partners like Global Infra Solutions and Panlex LLP.',
-    ogTitle: 'Our Clients & Case Studies | Revenue Growth',
-    ogDescription: 'See how Revenue Growth delivers measurable outcomes for our clients.',
-    image: '/social-preview.jpg',
-  },
-  '/contact': {
-    title: 'Contact Revenue Growth | Start Your Digital Marketing Project',
-    description: 'Ready for your next stage of growth? Schedule a call with Revenue Growth to discuss digital strategy, SEO, and AI marketing solutions for your business.',
-    ogTitle: 'Contact Revenue Growth',
-    ogDescription: 'Ready for your next stage of growth? Schedule a call with our team.',
-    image: '/social-preview.jpg',
   },
   '/blog': {
     title: 'Blog: B2B Growth, SEO & AI Visibility Insights | Revenue Growth',
@@ -777,6 +820,13 @@ const seoByPath = {
     ogDescription: 'Practical guides on B2B growth, search, AI visibility and marketing automation.',
     image: posts[0]?.cover ?? '/social-preview.jpg',
   },
+  ...Object.fromEntries(landings.map((landing) => [`/${landing.slug}`, {
+    title: landing.title,
+    description: landing.description,
+    ogTitle: landing.name,
+    ogDescription: landing.description,
+    image: '/social-preview.jpg',
+  }])),
   ...Object.fromEntries(posts.map((post) => [`/blog/${post.slug}`, {
     title: post.seoTitle,
     description: post.description,
@@ -840,7 +890,9 @@ function Seo({ path }) {
   return null
 }
 
-const breadcrumbNames = { '/about': 'About', '/services': 'Services', '/clients': 'Clients', '/contact': 'Contact', '/blog': 'Blog' }
+const breadcrumbNames = { '/about': 'About', '/services': 'Services', '/blog': 'Blog' }
+
+const landingForPath = (path) => landings.find(({ slug }) => path === `/${slug}`)
 
 const postForPath = (path) => posts.find(({ slug }) => path === `/blog/${slug}`)
 
@@ -848,8 +900,10 @@ function breadcrumbsFor(path) {
   const crumbs = [['Home', '/']]
   const service = services.find(({ slug }) => path === `/services/${slug}`)
   const post = postForPath(path)
+  const landing = landingForPath(path)
   if (service) crumbs.push(['Services', '/services'], [service.name, path])
   else if (post) crumbs.push(['Blog', '/blog'], [post.title, path])
+  else if (landing) crumbs.push([landing.name, path])
   else if (breadcrumbNames[path]) crumbs.push([breadcrumbNames[path], path])
   return crumbs
 }
@@ -913,12 +967,13 @@ function structuredDataFor(path) {
     },
   ]
 
-  const faqs = path === '/' ? homeFaqs : serviceFaqs[path.replace('/services/', '')]
-  if (faqs && (path === '/' || path.startsWith('/services/'))) {
+  const landing = landingForPath(path)
+  const faqs = landing?.faqs ?? (path === '/' ? homeFaqs : serviceFaqs[path.replace('/services/', '')])
+  if (faqs && (landing || path === '/' || path.startsWith('/services/'))) {
     graph.push({
       '@type': 'FAQPage',
       '@id': `${pageUrl}#faq`,
-      mainEntity: faqs.map(([question, answer]) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })),
+      mainEntity: faqs.map(([question, answer]) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: plainText(answer) } })),
     })
   }
 
@@ -951,6 +1006,19 @@ function structuredDataFor(path) {
         name: `${service.name} services`,
         itemListElement: service.offerings.map((offering) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: offering } })),
       },
+    })
+  }
+
+  if (landing) {
+    graph.push({
+      '@type': 'Service',
+      '@id': `${pageUrl}#service`,
+      name: landing.name,
+      serviceType: landing.serviceType,
+      description: landing.description,
+      url: pageUrl,
+      provider: { '@id': `${SITE_URL}/#organization` },
+      areaServed: { '@type': 'City', name: 'Faridabad' },
     })
   }
 
@@ -1032,6 +1100,7 @@ function Root({ path: pathProp }) {
   else if (path === '/about') page = <AboutPage />
   else if (path === '/services') page = <ServicesPage />
   else if (service) page = <ServiceDetailPage service={service} />
+  else if (landingForPath(path)) page = <LandingPage landing={landingForPath(path)} />
   else if (path === '/blog') page = <BlogPage />
   else if (postForPath(path)) page = <PostPage post={postForPath(path)} />
   else page = <ComingSoonPage />
