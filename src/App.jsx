@@ -563,14 +563,27 @@ const formatPostDate = (date) => {
   return `${day} ${monthNames[month - 1]} ${year}`
 }
 
-// Renders **bold** spans inside post text.
+// Strips the **bold** and [text](url) markup for places that need plain text, such as structured data.
+const plainText = (text) => text.replace(/\*\*(.+?)\*\*/g, '$1').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+
+// Renders **bold** spans and [text](url) links inside post text.
 function RichText({ text }) {
-  return text.split(/\*\*(.+?)\*\*/).map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))
+  return text.split(/(\*\*.+?\*\*|\[[^\]]+\]\([^)]+\))/).map((part, i) => {
+    const bold = part.match(/^\*\*(.+)\*\*$/)
+    if (bold) return <strong key={i}>{bold[1]}</strong>
+    const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
+    if (link) {
+      const external = /^https?:/.test(link[2])
+      return <a key={i} href={link[2]} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{link[1]}</a>
+    }
+    return part
+  })
 }
 
 function PostBlock({ block }) {
   const [type, ...content] = block
   if (type === 'h2') return <h2>{content[0]}</h2>
+  if (type === 'faq') return content[0].map(([question, answer]) => <div key={question}><h3>{question}</h3><p><RichText text={answer} /></p></div>)
   if (type === 'p') return <p><RichText text={content[0]} /></p>
   if (type === 'ul' || type === 'ol') {
     const List = type
@@ -956,6 +969,14 @@ function structuredDataFor(path) {
       mainEntityOfPage: pageUrl,
       articleSection: post.category,
     })
+    const postFaqs = post.body.filter(([type]) => type === 'faq').flatMap(([, items]) => items)
+    if (postFaqs.length) {
+      graph.push({
+        '@type': 'FAQPage',
+        '@id': `${pageUrl}#faq`,
+        mainEntity: postFaqs.map(([question, answer]) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: plainText(answer) } })),
+      })
+    }
   }
 
   if (path === '/services') {

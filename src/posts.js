@@ -4,10 +4,93 @@ import aiSignals from './assets/blog/ai-signals.webp'
 import playbook from './assets/blog/ai-visibility-playbook.webp'
 import trackVisibility from './assets/blog/track-ai-visibility.webp'
 import audit from './assets/blog/ai-visibility-audit.webp'
+import seoCostCover from './assets/blog/seo-cost-india-cover.webp'
 
-// Each post body is a list of blocks: ['p', text], ['h2', text], ['ul' | 'ol', items], ['img', src, alt], ['table', head, rows].
-// Inside text, **bold** is rendered as <strong>.
+// Each post body is a list of blocks: ['p', text], ['h2', text], ['ul' | 'ol', items], ['img', src, alt], ['table', head, rows],
+// ['faq', [[question, answer], ...]] (questions render as h3 and are published as FAQPage data).
+// Inside text, **bold** renders as <strong> and [text](url) as a link.
+// Newest first: the homepage shows the first three.
 export const posts = [
+  {
+    slug: 'seo-cost-in-india',
+    title: 'How Much Does SEO Cost in India in 2027? An Honest Pricing Guide',
+    seoTitle: 'How Much Does SEO Cost in India in 2027? Pricing Guide | Revenue Growth',
+    description: 'SEO in India costs ₹20,000–₹50,000 a month for small businesses and ₹40,000–₹1,50,000 for B2B companies. See prices by business type, what drives cost, and red flags.',
+    category: 'Growth Strategy',
+    author: 'Nandni Verma',
+    date: '2026-12-28',
+    cover: seoCostCover,
+    coverAlt: 'How much does SEO cost in India: typical monthly price ranges by business type',
+    body: [
+      ['p', '**SEO in India usually costs ₹20,000 to ₹50,000 a month for a small business and ₹40,000 to ₹1,50,000 a month for a B2B company competing nationally.** Local businesses can start near ₹10,000. Large ecommerce and enterprise sites often pay ₹1,00,000 to ₹3,00,000 or more.'],
+      ['p', 'These ranges come from Indian agency price guides we compared in December 2026. No official rate exists, so two agencies can quote very different amounts for the same website. This guide explains why, and how to tell a fair quote from a risky one.'],
+      ['h2', 'SEO pricing in India by business type'],
+      ['table', ['Business type', 'Typical monthly cost', 'What the work usually covers'], [
+        ['Local business, one city', '₹10,000 to ₹25,000', 'Google Business Profile, local listings, basic page fixes'],
+        ['Small business', '₹20,000 to ₹50,000', 'Technical fixes, service pages, a few articles a month'],
+        ['B2B or national brand', '₹40,000 to ₹1,50,000', 'Content for a long buying journey, links, lead tracking'],
+        ['Ecommerce', '₹40,000 to ₹2,00,000', 'Category and product pages, site structure, schema'],
+        ['Enterprise', '₹1,00,000 to ₹3,00,000+', 'Large sites, several teams or regions, custom reporting'],
+      ]],
+      ['p', 'Prices are estimates drawn from the guides listed under Sources. Ask whether a quote includes GST, because many do not.'],
+      ['p', 'For a B2B benchmark, one Indian agency studied 53 of its own monthly proposals from March 2025 to November 2026. The [median quote was ₹75,000 before GST](https://www.nicodigital.com/seo-pricing-india/). B2B SaaS and IT companies were quoted ₹82,500, and B2B manufacturers ₹40,000. These were quotes from a single agency, not final prices, so treat them as a guide.'],
+      ['h2', 'What makes SEO cheaper or more expensive?'],
+      ['p', 'The price follows the amount of work. Five things change it most:'],
+      ['ol', [
+        '**Competition.** Ranking for “CA firm in Indore” takes far less work than ranking for “accounting software”.',
+        '**Your website’s condition.** A slow site with indexing problems needs repairs before new content can help.',
+        '**Content volume.** Two expert articles a month cost less than eight.',
+        '**Locations and languages.** Each extra city or language needs its own pages.',
+        '**AI search.** Getting mentioned in ChatGPT and Google AI Overviews may be included or billed separately. Our [guide to AI search visibility](/blog/get-brand-seen-in-chatgpt-google-ai-overviews) explains the work involved.',
+      ]],
+      ['h2', 'Monthly retainer, one-time project or in-house?'],
+      ['table', ['Option', 'Typical cost', 'Best for'], [
+        ['Freelancer', '₹8,000 to ₹25,000 a month', 'Small sites with a clear task list'],
+        ['Agency retainer', '₹25,000 to ₹1,50,000+ a month', 'Steady growth across content, technical work and links'],
+        ['One-time audit', '₹10,000 to ₹75,000, more for large sites', 'Finding out what is wrong before you commit'],
+        ['In-house hire', '₹35,000 to ₹80,000+ a month in salary, plus tools', 'Companies with enough work for a full-time person'],
+      ]],
+      ['p', 'If you are unsure, start with an audit. It gives you a task list you can use with any provider.'],
+      ['h2', 'What should you get for your money?'],
+      ['p', 'A good monthly plan names the work, not just the number of keywords. Ask for these in writing:'],
+      ['ul', [
+        'A technical audit and a list of fixes, in order of priority',
+        'Keyword research based on what your buyers search for',
+        'A fixed number of new or improved pages each month',
+        'The method used to earn links and mentions',
+        'A monthly report covering leads and enquiries as well as rankings',
+        'Ownership of your website, content, Analytics and Search Console accounts',
+      ]],
+      ['h2', 'Five red flags in an SEO quote'],
+      ['ol', [
+        '**Guaranteed first position.** Google says that [no one can guarantee a #1 ranking](https://developers.google.com/search/docs/fundamentals/do-i-need-seo).',
+        '**Secrecy.** If an agency will not explain what it plans to do, walk away.',
+        '**Hundreds of backlinks for a low price.** Bulk links are often spam and can hurt your site.',
+        '**Full account access on day one.** Google advises giving read-only Search Console access during an audit.',
+        '**Reports with no leads.** Traffic that never turns into enquiries does not pay for itself.',
+      ]],
+      ['h2', 'How much should you spend on SEO?'],
+      ['p', 'Work backwards from what one client is worth to you. Divide the yearly SEO cost by the profit from one client, and you get the number of clients you need to break even.'],
+      ['p', 'Here is an example. A B2B company pays ₹40,000 a month, or ₹4,80,000 a year, and earns ₹1,50,000 profit from each client. It needs 3.2 clients, so four new clients in a year cover the cost. If four looks realistic, the budget makes sense. If it looks unlikely, start with an audit or a smaller local plan.'],
+      ['h2', 'Frequently asked questions'],
+      ['faq', [
+        ['How long does SEO take to show results?', 'One Indian agency’s guide puts early movement for local or niche searches at 4 to 8 weeks, and [competitive keywords at 6 to 9 months](https://www.nicodigital.com/seo-pricing-india/). Plan for at least six months before you judge the return.'],
+        ['Is SEO for ₹5,000 a month worth it?', 'Rarely. That budget buys only a few hours of skilled work. A one-time audit or fixing your Google Business Profile is usually a better use of the money.'],
+        ['Is SEO cheaper than Google Ads?', 'They work differently. Ads can bring enquiries quickly but stop when you stop paying. SEO is slower, and good pages can keep bringing visitors after the work is done. Many B2B companies use both.'],
+        ['Do I still need SEO if my buyers use ChatGPT?', 'Yes. Google says its AI search features are built on its core ranking systems, so clear, useful and easily crawled pages help in both places.'],
+      ]],
+      ['h2', 'Find out what your website needs'],
+      ['p', 'The right price depends on the condition of your site and the keywords you want to win. Revenue Growth offers a free website SEO checkup, so you know what needs fixing before you spend anything. **Schedule a call** to get yours.'],
+      ['h2', 'Sources'],
+      ['p', 'Prices checked in December 2026.'],
+      ['ul', [
+        '[Nico Digital: SEO pricing in India](https://www.nicodigital.com/seo-pricing-india/)',
+        '[ReiGrow Solutions: SEO services cost in India](https://reigrowsolutions.com/seo-services-cost-india/)',
+        '[Digisegment: SEO cost in India](https://digisegment.com/seo-cost-in-india/)',
+        '[Google Search Central: Do you need an SEO?](https://developers.google.com/search/docs/fundamentals/do-i-need-seo)',
+      ]],
+    ],
+  },
   {
     slug: 'get-brand-seen-in-chatgpt-google-ai-overviews',
     title: 'How to Get Your Brand Seen in ChatGPT and Google AI Overviews: A B2B Guide for 2026',
